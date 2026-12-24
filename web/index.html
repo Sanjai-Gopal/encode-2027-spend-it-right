@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spend It Right — AI Creator Campaign Co-Pilot</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <h1>Spend It Right</h1>
+          <p class="subtitle">AI-Native Creator Campaign Co-Pilot · Simulated As-Of <code>2025-07-01</code></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnEval" class="btn-ghost" type="button">Model Proof &amp; 4 Checks</button>
+        <button id="btnApprove" class="btn-primary hidden" type="button">Approve Plan</button>
+      </div>
+    </header>
+
+    <!-- Goal Entry (No forms, no filters) -->
+    <section class="goal-section" id="goalSection">
+      <div class="goal-card">
+        <label for="goalInput" class="goal-label">What are you launching, and what is your budget?</label>
+        <div class="goal-input-row">
+          <textarea id="goalInput" rows="2" placeholder="e.g., We are launching a sunscreen for college students and we have ₹10 lakh."></textarea>
+          <button id="btnPlan" class="btn-primary btn-lg" type="button">Build Plan</button>
+        </div>
+        <div class="example-chips">
+          <span class="chip-label">Try:</span>
+          <button class="chip" type="button" data-goal="We are launching a sunscreen for college students and we have ₹10 lakh.">Sunscreen for college students · ₹10L</button>
+          <button class="chip" type="button" data-goal="Launch a high-protein snack for gym-goers with ₹8 lakh, prioritize engagement and verified creators.">Protein snack for gym-goers · ₹8L</button>
+          <button class="chip" type="button" data-goal="Promote a new AI study app for university students with ₹6 lakh, no AI-generated creators.">AI study app · ₹6L · No AI creators</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace: Appears once a plan is generated -->
+    <main id="workspace" class="workspace hidden">
+      <!-- Co-Pilot Narrative & Clarifying Note -->
+      <section class="narrative-bar" id="narrativeBar"></section>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <div class="main-columns">
+        <!-- Left: Recommended Portfolio -->
+        <section class="panel portfolio-panel">
+          <div class="panel-header">
+            <h2>Recommended Spending Plan</h2>
+            <span class="badge badge-sim">Prices: Simulated INR · Reach: Real-Post GBDT</span>
+          </div>
+          <div id="creatorList" class="creator-list"></div>
+        </section>
+
+        <!-- Right: Reasoning, Conflicts, Trade-offs & Pushback -->
+        <aside class="side-panels">
+          <section class="panel pushback-panel">
+            <h3>Push Back or Adjust</h3>
+            <p class="muted">Question any pick, cut budget, or shift strategy in plain language.</p>
+            <div class="pushback-log" id="pushbackLog"></div>
+            <div class="pushback-input-row">
+              <input id="pushbackInput" type="text" placeholder='e.g. "Cut the budget to ₹6,00,000" or "Why not CR-..."' />
+              <button id="btnRefine" class="btn-primary" type="button">Update</button>
+            </div>
+            <div class="quick-pushbacks">
+              <button class="chip-sm" type="button" data-msg="Cut the budget to ₹6,00,000">Cut budget to ₹6L</button>
+              <button class="chip-sm" type="button" data-msg="Prioritize engagement over raw views">Prioritize engagement</button>
+              <button class="chip-sm" type="button" data-msg="Strict verified only, exclude caution creators">Verified only</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3>Agent Disagreements &amp; Trade-offs</h3>
+            <div id="conflictsBox" class="stack-list"></div>
+            <h4 class="subhead">What Was Given Up</h4>
+            <div id="givenUpBox" class="stack-list"></div>
+            <h4 class="subhead">What Could Prove This Wrong</h4>
+            <div id="wrongBox" class="stack-list"></div>
+          </section>
+
+          <section class="panel">
+            <h3>Runners-Up Considered</h3>
+            <div id="runnersUpBox" class="runners-list"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Model Proof & 4 Checks Modal -->
+    <div id="evalModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Model Proof &amp; Honest Evaluation (4 Required Checks)</h2>
+          <button id="closeEval" class="btn-ghost" type="button">Close</button>
+        </div>
+        <div id="evalBody" class="modal-body">Loading evaluation...</div>
+      </div>
+    </div>
+
+    <!-- Approval Modal -->
+    <div id="approveModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Campaign Plan Approved</h2>
+          <button id="closeApprove" class="btn-ghost" type="button">Close</button>
+        </div>
+        <div id="approveBody" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

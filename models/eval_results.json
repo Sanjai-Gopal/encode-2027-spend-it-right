@@ -1,0 +1,69 @@
+{
+  "dataset_source": "Shofo/shofo-tiktok-general-small (HuggingFace, public TikTok posts)",
+  "cutoff_date": "2025-07-01T00:00:00+00:00",
+  "train_posts": 9901,
+  "test_posts": 1091,
+  "test_creators": 245,
+  "model_comparison": {
+    "influencer_intel_gbdt": {
+      "rmse_log": 1.2151,
+      "mae_log": 0.7143,
+      "spearman_r": 0.7576,
+      "median_ape": 0.406
+    },
+    "baseline_recent3_avg": {
+      "rmse_log": 1.2004,
+      "mae_log": 0.714,
+      "spearman_r": 0.7499,
+      "median_ape": 0.4195
+    },
+    "baseline_zero_shot_prior": {
+      "rmse_log": 1.4053,
+      "mae_log": 0.8541,
+      "spearman_r": 0.7378,
+      "median_ape": 0.4672
+    }
+  },
+  "confidence_interval_80": {
+    "raw_quantile_coverage": 0.6957,
+    "cqr_calibrated_coverage": 0.7076,
+    "cqr_margin_log": 0.0223
+  },
+  "plan_backtest_10L_inr": {
+    "budget_inr": 1000000,
+    "our_plan_creators": 35,
+    "our_plan_spent_inr": 995000,
+    "our_plan_actual_post_cutoff_views": 1772779080,
+    "naive_top_creators_count": 34,
+    "naive_top_spent_inr": 1000000,
+    "naive_top_actual_post_cutoff_views": 1766320634,
+    "lift_pct": 0.4
+  },
+  "failure_modes_by_scale": [
+    {
+      "bucket": "<10K",
+      "count": 7,
+      "mae_log": 3.903639074945872
+    },
+    {
+      "bucket": "10K-100K",
+      "count": 35,
+      "mae_log": 3.068295386072583
+    },
+    {
+      "bucket": "100K-1M",
+      "count": 85,
+      "mae_log": 2.0083695447188306
+    },
+    {
+      "bucket": ">1M (Viral)",
+      "count": 964,
+      "mae_log": 0.4915941093201817
+    }
+  ],
+  "caveats": [
+    "Engagement metrics (views, likes, comments, shares, saves) in the public archive were crawled at a later date (Jan 2026) rather than at a fixed 7-day post-publish window.",
+    "Creator follower counts and real brand sponsorship rates are not present in the public archive; sponsorship prices in INR are simulated sub-linearly from historical median views.",
+    "Small/mid posts (<100K views) from creators with prior viral hits have higher log-error because sudden drop-offs or off-topic posts are hard to predict from metadata alone."
+  ]
+}
