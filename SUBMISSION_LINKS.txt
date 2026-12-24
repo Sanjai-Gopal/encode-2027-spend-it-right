@@ -1,0 +1,19 @@
+EnCode 2027: Code To Innovate — Round 1 Submission
+Team / Participant: Sanjai Gopal (sanjai.sparkmail@gmail.com)
+Problem Statement: Spend It Right (Live2.ai)
+
+1. GitHub Repository:
+   https://github.com/Sanjai-Gopal/encode-2027-spend-it-right
+
+2. PDF Report (<= 5 pages):
+   deliverables/SpendItRight_Report.pdf
+
+3. Demo Video (~1m35s):
+   deliverables/SpendItRight_Demo.mp4
+
+4. Live Prototype (Local / Self-Hosted):
+   Clone the repository and run:
+     uv venv .venv && .venv\Scripts\activate
+     uv pip install -r requirements.txt
+     uvicorn src.api.main:app --host 127.0.0.1 --port 8010
+   Then open http://127.0.0.1:8010
